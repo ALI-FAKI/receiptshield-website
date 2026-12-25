@@ -945,3 +945,216 @@ a:focus-visible {
   .lightbox { padding: 16px; }
   .lightbox-close { top: 14px; right: 14px; }
 }
+/* ============================================================
+   PRIVACY POLICY PAGE
+   Reuses the same variables as the landing page so the policy
+   reads as part of the same site, not a separate sub-brand.
+   ============================================================ */
+
+.policy-body {
+  background: var(--white);
+}
+
+.policy-page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 64px var(--gutter) 96px;
+  color: var(--slate-700);
+  line-height: 1.75;
+}
+
+/* Back link */
+.policy-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 28px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--slate-600);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--slate-200);
+  background: var(--white);
+  transition: all var(--t-fast);
+}
+
+.policy-back:hover {
+  color: var(--navy-900);
+  border-color: var(--slate-300);
+  background: var(--slate-50);
+}
+
+/* Header */
+.policy-header {
+  padding-bottom: 32px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.policy-header .eyebrow {
+  margin-bottom: 16px;
+}
+
+.policy-header h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--navy-900);
+  margin-bottom: 14px;
+}
+
+.policy-header p {
+  font-size: 15px;
+  color: var(--slate-600);
+  margin: 2px 0;
+}
+
+.policy-header p strong {
+  color: var(--navy-900);
+  font-weight: 600;
+}
+
+.policy-meta {
+  font-size: 13px !important;
+  color: var(--slate-500) !important;
+  letter-spacing: 0.01em;
+  margin-top: 8px !important;
+}
+
+/* Lead paragraph */
+.policy-lead {
+  font-size: 17px !important;
+  color: var(--slate-700) !important;
+  margin-bottom: 20px;
+}
+
+/* Section headings */
+.policy-page h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--navy-900);
+  margin-top: 40px;
+  margin-bottom: 14px;
+  padding-top: 6px;
+}
+
+.policy-page h2:first-of-type {
+  margin-top: 36px;
+}
+
+/* Body copy */
+.policy-page p,
+.policy-page li {
+  font-size: 15px;
+  color: var(--slate-700);
+}
+
+.policy-page p {
+  margin: 0 0 14px;
+}
+
+.policy-page ul {
+  padding-left: 22px;
+  margin: 0 0 16px;
+}
+
+.policy-page li {
+  margin-bottom: 6px;
+  line-height: 1.65;
+}
+
+.policy-page li::marker {
+  color: var(--gold-dark);
+}
+
+/* Links inside the policy */
+.policy-page a {
+  color: var(--gold-dark);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(168, 134, 65, 0.35);
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+
+.policy-page a:hover {
+  color: var(--navy-900);
+  border-bottom-color: var(--navy-900);
+}
+
+/* Highlighted note block */
+.policy-note {
+  margin: 20px 0 22px;
+  padding: 16px 20px;
+  background: var(--slate-50);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--slate-700);
+}
+
+/* Contact table */
+.policy-contact {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0 8px;
+  font-size: 14.5px;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+.policy-contact th,
+.policy-contact td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--slate-200);
+  vertical-align: top;
+}
+
+.policy-contact tr:last-child th,
+.policy-contact tr:last-child td {
+  border-bottom: none;
+}
+
+.policy-contact th {
+  width: 32%;
+  font-weight: 600;
+  color: var(--navy-900);
+  background: var(--slate-50);
+  letter-spacing: -0.005em;
+}
+
+.policy-contact td {
+  color: var(--slate-700);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .policy-page {
+    padding: 48px var(--gutter) 72px;
+  }
+
+  .policy-header {
+    padding-bottom: 24px;
+    margin-bottom: 28px;
+  }
+
+  .policy-page h2 {
+    font-size: 18px;
+    margin-top: 32px;
+  }
+
+  .policy-contact th,
+  .policy-contact td {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .policy-contact th {
+    width: 38%;
+  }
+}
