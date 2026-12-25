@@ -1,10 +1,8 @@
 /* ============================================================
    RECEIPTSHIELD — PREMIUM APP LANDING PAGE
-   No icons, no emojis. Typography, geometry, and rhythm only.
    ============================================================ */
 
 :root {
-  /* Palette */
   --navy-950: #060d16;
   --navy-900: #0a1628;
   --navy-800: #0f1f38;
@@ -27,35 +25,29 @@
   --slate-50: #f8fafc;
   --white: #ffffff;
 
-  /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
     Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
 
-  /* Radius */
   --r-sm: 8px;
   --r: 12px;
   --r-lg: 20px;
   --r-xl: 28px;
 
-  /* Shadows */
   --sh-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
   --sh: 0 4px 24px rgba(15, 23, 42, 0.06);
   --sh-lg: 0 24px 48px rgba(15, 23, 42, 0.1);
   --sh-xl: 0 32px 64px rgba(10, 22, 40, 0.18);
 
-  /* Motion */
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --t-fast: 0.15s var(--ease);
   --t: 0.25s var(--ease);
   --t-slow: 0.45s var(--ease);
 
-  /* Layout */
   --container: 1200px;
   --gutter: 24px;
 }
 
-/* ---------- Reset & base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
@@ -97,7 +89,6 @@ button {
   padding: 0;
 }
 
-/* ---------- Utilities ---------- */
 .container {
   width: 100%;
   max-width: var(--container);
@@ -224,7 +215,6 @@ button {
   border-color: var(--navy-900);
 }
 
-/* Mobile menu toggle (two bars → X) */
 .menu-toggle {
   display: none;
   width: 40px;
@@ -321,7 +311,6 @@ button {
   letter-spacing: 0.01em;
 }
 
-/* Hero image frame */
 .hero-image {
   display: flex;
   justify-content: center;
@@ -343,7 +332,7 @@ button {
 .hero-image-frame {
   position: relative;
   z-index: 1;
-  max-width: 340px;
+  max-width: 380px;
   width: 100%;
   border-radius: var(--r-xl);
   overflow: hidden;
@@ -406,17 +395,11 @@ button {
   transform: translateY(-1px);
 }
 
-.button.full {
-  width: 100%;
-}
+.button.full { width: 100%; }
 
 /* ============================================================
    FEATURES
    ============================================================ */
-
-.features {
-  background: var(--white);
-}
 
 .feature-list {
   display: grid;
@@ -490,12 +473,20 @@ button {
   background: var(--white);
   border: 1px solid var(--slate-200);
   box-shadow: var(--sh-sm);
-  transition: transform var(--t-slow), box-shadow var(--t-slow);
+  cursor: pointer;
+  transition: transform var(--t-slow), box-shadow var(--t-slow),
+              border-color var(--t);
 }
 
 .screenshot-list figure:hover {
   transform: translateY(-6px);
   box-shadow: var(--sh-lg);
+  border-color: var(--slate-300);
+}
+
+.screenshot-list figure:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
 }
 
 .screenshot-list img {
@@ -503,6 +494,11 @@ button {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform var(--t-slow);
+}
+
+.screenshot-list figure:hover img {
+  transform: scale(1.03);
 }
 
 /* ============================================================
@@ -535,9 +531,7 @@ button {
   margin: 0 auto;
 }
 
-.security .eyebrow {
-  color: var(--gold-light);
-}
+.security .eyebrow { color: var(--gold-light); }
 
 .security h2 {
   font-size: clamp(32px, 4.5vw, 52px);
@@ -579,10 +573,6 @@ button {
 /* ============================================================
    DOWNLOAD
    ============================================================ */
-
-.download {
-  background: var(--white);
-}
 
 .download-content {
   max-width: 920px;
@@ -627,14 +617,37 @@ button {
   flex: 1;
 }
 
-.download-option .button {
-  margin-bottom: 14px;
-}
+.download-option .button { margin-bottom: 14px; }
 
 .download-option small {
   font-size: 12px;
   color: var(--slate-500);
   letter-spacing: 0.01em;
+}
+
+/* Release metadata pills — populated by JS from the API */
+.release-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+
+.release-meta[hidden] { display: none; }
+
+.release-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--slate-700);
+  background: var(--slate-100);
+  border: 1px solid var(--slate-200);
+  border-radius: 100px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
 }
 
 /* ============================================================
@@ -655,9 +668,7 @@ button {
   gap: 20px;
 }
 
-.footer-brand {
-  color: var(--white);
-}
+.footer-brand { color: var(--white); }
 
 .footer-brand img {
   filter: brightness(0) invert(1);
@@ -667,6 +678,44 @@ button {
 .footer p {
   font-size: 15px;
   color: rgba(255, 255, 255, 0.55);
+}
+
+/* Support callout — visible, accent-colored */
+.footer-support {
+  margin-top: 8px;
+  padding: 20px 28px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--r);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-support-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  margin: 0;
+}
+
+.footer-support-email {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--gold-light);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(224, 196, 138, 0.35);
+  transition: all var(--t-fast);
+  word-break: break-all;
+}
+
+.footer-support-email:hover {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
 }
 
 .footer-links {
@@ -703,6 +752,70 @@ button {
 }
 
 /* ============================================================
+   LIGHTBOX
+   ============================================================ */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(6, 13, 22, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  animation: lightboxFade 0.2s var(--ease);
+}
+
+.lightbox[hidden] { display: none; }
+
+@keyframes lightboxFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lightbox-image {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: var(--r-lg);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+  cursor: default;
+  animation: lightboxZoom 0.25s var(--ease);
+}
+
+@keyframes lightboxZoom {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--r-sm);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--t-fast);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* ============================================================
    FOCUS & ACCESSIBILITY
    ============================================================ */
 
@@ -727,7 +840,7 @@ a:focus-visible {
 
 @media (max-width: 1024px) {
   .hero-layout { gap: 48px; }
-  .hero-image-frame { max-width: 300px; }
+  .hero-image-frame { max-width: 340px; }
 }
 
 @media (max-width: 860px) {
@@ -742,7 +855,9 @@ a:focus-visible {
   }
   .hero-text .intro { margin-left: auto; margin-right: auto; }
   .hero-buttons { justify-content: center; }
-  .hero-image-frame { max-width: 280px; }
+
+  /* Larger hero image on tablet */
+  .hero-image-frame { max-width: 360px; }
 
   .feature-list { grid-template-columns: 1fr; }
   .feature { padding: 28px 24px; gap: 20px; }
@@ -750,7 +865,6 @@ a:focus-visible {
   .download-options { grid-template-columns: 1fr; }
   .download-option { padding: 36px 28px; }
 
-  /* Mobile nav */
   .menu-toggle { display: block; }
 
   .nav {
@@ -799,7 +913,11 @@ a:focus-visible {
   .hero-buttons { flex-direction: column; }
   .hero-buttons .button { width: 100%; }
 
-  .hero-image-frame { max-width: 240px; }
+  /* Bigger, sharper hero screenshot on phones */
+  .hero-image-frame {
+    max-width: 340px;
+    width: 92%;
+  }
 
   .screenshot-list {
     grid-template-columns: repeat(2, 1fr);
@@ -813,6 +931,10 @@ a:focus-visible {
   .download-option h3 { font-size: 19px; }
 
   .footer { padding: 56px 0 40px; }
+  .footer-support { padding: 18px 22px; }
 
   .feature { padding: 24px 20px; }
+
+  .lightbox { padding: 16px; }
+  .lightbox-close { top: 14px; right: 14px; }
 }
