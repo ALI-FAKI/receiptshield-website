@@ -135,8 +135,6 @@
       });
 
       if (response.status === 404) {
-        // No release yet — keep the button pointing at the fallback,
-        // and leave the meta block hidden. No user-facing error.
         if (downloadButton) downloadButton.href = FALLBACK_DOWNLOAD;
         return;
       }
@@ -149,11 +147,9 @@
       if (release && release.version_name) {
         renderReleaseMeta(release);
       } else {
-        // Graceful fallback
         if (downloadButton) downloadButton.href = FALLBACK_DOWNLOAD;
       }
     } catch (err) {
-      // Silently hide — never show "checking…" persistently.
       if (downloadButton) downloadButton.href = FALLBACK_DOWNLOAD;
     } finally {
       clearTimeout(timeoutId);
@@ -193,7 +189,6 @@
 
       fig.addEventListener('click', () => openLightbox(img));
 
-      // Keyboard support (Enter / Space)
       fig.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -286,7 +281,10 @@
 
       'footer.tagline': 'Document protection for Android.',
       'footer.supportLabel': 'Need help?',
+      'footer.supportLink': 'Contact Support',
+      'footer.contact': 'Contact',
       'footer.privacy': 'Privacy Policy',
+      'footer.terms': 'Terms of Use',
       'footer.copyrightSuffix': 'Published by FakiStore.'
     },
 
@@ -353,7 +351,10 @@
 
       'footer.tagline': 'Ulinzi wa nyaraka kwa Android.',
       'footer.supportLabel': 'Unahitaji msaada?',
+      'footer.supportLink': 'Wasiliana na Msaada',
+      'footer.contact': 'Mawasiliano',
       'footer.privacy': 'Sera ya Faragha',
+      'footer.terms': 'Masharti ya Matumizi',
       'footer.copyrightSuffix': 'Imechapishwa na FakiStore.'
     }
   };
