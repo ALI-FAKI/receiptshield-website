@@ -1,301 +1,211 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#101827">
-
-    <title>ReceiptShield — Protect. Verify. Trust.</title>
-
-    <meta name="description" content="ReceiptShield is a document security application for stamping, digital signing, encryption and offline cryptographic verification.">
-
-    <link rel="stylesheet" href="assets/css/style.css">
-    <script src="assets/js/app.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="ReceiptShield is an Android application for document stamping, digital signing, encryption and offline cryptographic verification.">
+  <title>ReceiptShield | Document Security</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
 </head>
-
 <body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="ReceiptShield home">
+        <img src="logo.png" alt="ReceiptShield logo">
+        <span>ReceiptShield</span>
+      </a>
 
-<header class="header">
-    <a href="#" class="brand">
-        <span class="brand-icon">R</span>
-        <span>Receipt<span class="orange">Shield</span></span>
-    </a>
-
-    <nav class="nav" id="navigation">
-        <a href="#home" data-en="Home" data-sw="Nyumbani">Home</a>
+      <nav class="main-nav" id="mainNav">
+        <a href="#home" data-en="Home" data-sw="Mwanzo">Home</a>
         <a href="#features" data-en="Features" data-sw="Vipengele">Features</a>
+        <a href="#screenshots" data-en="Screenshots" data-sw="Picha za programu">Screenshots</a>
         <a href="#security" data-en="Security" data-sw="Usalama">Security</a>
-        <a href="#downloads" data-en="Downloads" data-sw="Pakua">Downloads</a>
-        <a href="#about" data-en="About" data-sw="Kuhusu">About</a>
-    </nav>
+        <a href="#download" data-en="Download" data-sw="Pakua">Download</a>
+      </nav>
 
-    <div class="header-actions">
-        <button class="language-btn" id="languageBtn">SW</button>
-        <a href="#downloads" class="nav-download" data-en="Download" data-sw="Pakua">Download</a>
-        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <div class="header-actions">
+        <button class="language-button" id="languageToggle" type="button">SW</button>
+        <a class="button button-small button-primary" href="#download" data-en="Get the app" data-sw="Pakua programu">Get the app</a>
+        <button class="menu-button" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
-</header>
+  </header>
 
-<main>
-
-<section class="hero" id="home">
-    <div class="hero-content">
-        <span class="eyebrow" data-en="DOCUMENT SECURITY APPLICATION" data-sw="PROGRAMU YA USALAMA WA NYARAKA">
-            DOCUMENT SECURITY APPLICATION
-        </span>
-
-        <h1 data-en="Protect your documents. Verify with confidence."
-            data-sw="Linda nyaraka zako. Hakiki kwa uhakika.">
-            Protect your documents. Verify with confidence.
-        </h1>
-
-        <p data-en="Stamp, digitally sign, encrypt and verify documents with ReceiptShield. Designed to put document security and control in your hands."
-           data-sw="Weka mihuri, saini za kidijitali, ficha na hakiki nyaraka kwa kutumia ReceiptShield. Imeundwa kukupa udhibiti na usalama wa nyaraka zako.">
-            Stamp, digitally sign, encrypt and verify documents with ReceiptShield.
-            Designed to put document security and control in your hands.
-        </p>
-
-        <div class="hero-actions">
-            <a href="#downloads" class="btn btn-primary" data-en="Get ReceiptShield" data-sw="Pata ReceiptShield">
-                Get ReceiptShield
-            </a>
-            <a href="#features" class="btn btn-outline" data-en="Explore Features" data-sw="Angalia Vipengele">
-                Explore Features
-            </a>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-en="DOCUMENT SECURITY FOR ANDROID" data-sw="USALAMA WA NYARAKA KWA ANDROID">DOCUMENT SECURITY FOR ANDROID</p>
+          <h1 data-en="Protect your documents. Verify with confidence." data-sw="Linda nyaraka zako. Hakiki kwa uhakika.">Protect your documents. Verify with confidence.</h1>
+          <p class="hero-description" data-en="Stamp, digitally sign, encrypt and verify documents with ReceiptShield. Keep control of your important files." data-sw="Weka mihuri, saini za kidijitali, ficha na hakiki nyaraka kwa ReceiptShield. Endelea kudhibiti mafaili yako muhimu.">
+            Stamp, digitally sign, encrypt and verify documents with ReceiptShield. Keep control of your important files.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#download" data-en="Download ReceiptShield" data-sw="Pakua ReceiptShield">Download ReceiptShield</a>
+            <a class="button button-secondary" href="#features" data-en="Explore features" data-sw="Tazama vipengele">Explore features</a>
+          </div>
+          <p class="hero-note" data-en="Android application · Offline document verification" data-sw="Programu ya Android · Uhakiki wa nyaraka bila intaneti">Android application · Offline document verification</p>
         </div>
 
-        <div class="hero-note">
-            <span>✓</span>
-            <span data-en="Offline document verification" data-sw="Uhakiki wa nyaraka bila intaneti">
-                Offline document verification
-            </span>
-            <span class="dot">•</span>
-            <span>Android</span>
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <img src="images/image1.jpg" alt="ReceiptShield application screen">
+          </div>
+          <div class="hero-image-caption">
+            <span>RECEIPTSHIELD</span>
+            <strong data-en="Document protection" data-sw="Ulinzi wa nyaraka">Document protection</strong>
+          </div>
         </div>
-    </div>
+      </div>
+    </section>
 
-    <div class="hero-visual">
-        <div class="shield-art">
-            <div class="shield-circle">
-                <div class="shield-symbol">✓</div>
-            </div>
-            <span class="visual-label">RECEIPT SHIELD</span>
-            <span class="visual-subtitle">DOCUMENT PROTECTION</span>
+    <section class="trust-strip">
+      <div class="container trust-items">
+        <div><strong>01</strong><span data-en="Stamp documents" data-sw="Weka mihuri kwenye nyaraka">Stamp documents</span></div>
+        <div><strong>02</strong><span data-en="Sign digitally" data-sw="Saini kidijitali">Sign digitally</span></div>
+        <div><strong>03</strong><span data-en="Encrypt files" data-sw="Ficha mafaili">Encrypt files</span></div>
+        <div><strong>04</strong><span data-en="Verify offline" data-sw="Hakiki bila intaneti">Verify offline</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow" data-en="WHAT RECEIPTSHIELD DOES" data-sw="KAZI ZA RECEIPTSHIELD">WHAT RECEIPTSHIELD DOES</p>
+          <h2 data-en="Essential tools for document protection." data-sw="Zana muhimu za kulinda nyaraka.">Essential tools for document protection.</h2>
+          <p data-en="A practical set of tools for protecting, managing and checking supported documents on your Android device." data-sw="Zana za kulinda, kusimamia na kukagua nyaraka zinazotumika kwenye simu yako ya Android.">A practical set of tools for protecting, managing and checking supported documents on your Android device.</p>
         </div>
-        <div class="floating-card card-one">🔐 Secure documents</div>
-        <div class="floating-card card-two">✓ Verification ready</div>
-    </div>
-</section>
 
-<section class="trust-strip">
-    <div>
-        <strong>OFFLINE</strong>
-        <span data-en="Verification capability" data-sw="Uwezo wa kuhakiki bila intaneti">Verification capability</span>
-    </div>
-    <div>
-        <strong>ANDROID</strong>
-        <span data-en="Mobile application" data-sw="Programu ya simu">Mobile application</span>
-    </div>
-    <div>
-        <strong>YOUR FILES</strong>
-        <span data-en="Your control" data-sw="Udhibiti wako">Your control</span>
-    </div>
-</section>
-
-<section class="section" id="features">
-    <div class="section-heading">
-        <span class="eyebrow" data-en="WHAT RECEIPTSHIELD DOES" data-sw="KAZI ZA RECEIPTSHIELD">
-            WHAT RECEIPTSHIELD DOES
-        </span>
-        <h2 data-en="Document security made practical."
-            data-sw="Usalama wa nyaraka kwa urahisi.">
-            Document security made practical.
-        </h2>
-        <p data-en="Tools designed to help you protect, manage and verify important documents."
-           data-sw="Zana zilizoundwa kukusaidia kulinda, kusimamia na kuhakiki nyaraka muhimu.">
-            Tools designed to help you protect, manage and verify important documents.
-        </p>
-    </div>
-
-    <div class="feature-grid">
-
-        <article class="feature-card">
-            <div class="feature-icon">✦</div>
-            <h3 data-en="Document Stamping" data-sw="Kuweka Muhuri">Document Stamping</h3>
-            <p data-en="Add document stamps and verification information to supported files."
-               data-sw="Ongeza mihuri ya nyaraka na taarifa za uhakiki kwenye faili zinazotumika.">
-                Add document stamps and verification information to supported files.
-            </p>
-        </article>
-
-        <article class="feature-card">
-            <div class="feature-icon">✍</div>
-            <h3 data-en="Digital Signing" data-sw="Saini za Kidijitali">Digital Signing</h3>
-            <p data-en="Apply cryptographic signatures to help establish document authenticity and integrity."
-               data-sw="Weka saini za kriptografia kusaidia kuthibitisha uhalisi na uadilifu wa nyaraka.">
-                Apply cryptographic signatures to help establish document authenticity and integrity.
-            </p>
-        </article>
-
-        <article class="feature-card">
-            <div class="feature-icon">✓</div>
-            <h3 data-en="Document Verification" data-sw="Uhakiki wa Nyaraka">Document Verification</h3>
-            <p data-en="Verify supported documents using ReceiptShield's offline cryptographic verification."
-               data-sw="Hakiki nyaraka zinazotumika kwa kutumia mfumo wa ReceiptShield wa uhakiki wa kriptografia bila intaneti.">
-                Verify supported documents using ReceiptShield's offline cryptographic verification.
-            </p>
-        </article>
-
-        <article class="feature-card">
-            <div class="feature-icon">🔐</div>
-            <h3 data-en="File Encryption" data-sw="Usimbaji wa Faili">File Encryption</h3>
-            <p data-en="Encrypt and decrypt supported files to help protect their contents."
-               data-sw="Ficha na fungua faili zinazotumika ili kulinda maudhui yake.">
-                Encrypt and decrypt supported files to help protect their contents.
-            </p>
-        </article>
-
-        <article class="feature-card">
-            <div class="feature-icon">▣</div>
-            <h3 data-en="QR Verification" data-sw="Uhakiki wa QR">QR Verification</h3>
-            <p data-en="Use QR-based document information as part of the verification process."
-               data-sw="Tumia taarifa za nyaraka kupitia QR kama sehemu ya mchakato wa uhakiki.">
-                Use QR-based document information as part of the verification process.
-            </p>
-        </article>
-
-        <article class="feature-card">
-            <div class="feature-icon">📁</div>
-            <h3 data-en="File Management" data-sw="Usimamizi wa Faili">File Management</h3>
-            <p data-en="Work with supported documents and files from your Android device."
-               data-sw="Fanya kazi na nyaraka na faili zinazotumika kutoka kwenye kifaa chako cha Android.">
-                Work with supported documents and files from your Android device.
-            </p>
-        </article>
-
-    </div>
-</section>
-
-<section class="security-section" id="security">
-    <div class="security-content">
-        <span class="eyebrow" data-en="SECURITY FIRST" data-sw="USALAMA KWANZA">SECURITY FIRST</span>
-        <h2 data-en="Your documents deserve more than ordinary protection."
-            data-sw="Nyaraka zako zinastahili ulinzi bora zaidi.">
-            Your documents deserve more than ordinary protection.
-        </h2>
-        <p data-en="ReceiptShield uses cryptographic document protection and supports offline verification. Internet access is not required for its core offline verification process."
-           data-sw="ReceiptShield hutumia teknolojia ya kriptografia kulinda nyaraka na inasaidia uhakiki bila intaneti. Intaneti haihitajiki kwa mchakato wake wa msingi wa uhakiki wa nje ya mtandao.">
-            ReceiptShield uses cryptographic document protection and supports offline verification.
-            Internet access is not required for its core offline verification process.
-        </p>
-        <a href="#downloads" class="text-link" data-en="Discover ReceiptShield →" data-sw="Fahamu ReceiptShield →">
-            Discover ReceiptShield →
-        </a>
-    </div>
-
-    <div class="security-visual">
-        <div class="security-lock">🔒</div>
-        <strong>CRYPTographic PROTECTION</strong>
-        <span>OFFLINE VERIFICATION</span>
-    </div>
-</section>
-
-<section class="download-section" id="downloads">
-    <div class="section-heading">
-        <span class="eyebrow" data-en="GET THE APPLICATION" data-sw="PAKUA PROGRAMU">
-            GET THE APPLICATION
-        </span>
-        <h2 data-en="Get ReceiptShield for Android."
-            data-sw="Pata ReceiptShield kwa Android.">
-            Get ReceiptShield for Android.
-        </h2>
-        <p data-en="Download the application from our official distribution channel."
-           data-sw="Pakua programu kupitia njia yetu rasmi ya usambazaji.">
-            Download the application from our official distribution channel.
-        </p>
-    </div>
-
-    <div class="download-card">
-        <div class="download-logo">R</div>
-        <div class="download-info">
-            <h3>ReceiptShield</h3>
-            <p data-en="Android application · Official release"
-               data-sw="Programu ya Android · Toleo rasmi">
-                Android application · Official release
-            </p>
-            <span id="versionInfo">Checking release information...</span>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-number">01</span>
+            <h3 data-en="Document stamping" data-sw="Kuweka muhuri kwenye nyaraka">Document stamping</h3>
+            <p data-en="Add document stamps and verification information to supported files." data-sw="Ongeza mihuri na taarifa za uhakiki kwenye mafaili yanayotumika.">Add document stamps and verification information to supported files.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">02</span>
+            <h3 data-en="Digital signatures" data-sw="Saini za kidijitali">Digital signatures</h3>
+            <p data-en="Apply cryptographic signatures to help establish document authenticity and integrity." data-sw="Tumia saini za kriptografia kusaidia kuthibitisha uhalisi na uadilifu wa nyaraka.">Apply cryptographic signatures to help establish document authenticity and integrity.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">03</span>
+            <h3 data-en="Document verification" data-sw="Uhakiki wa nyaraka">Document verification</h3>
+            <p data-en="Check supported documents using ReceiptShield's offline cryptographic verification." data-sw="Kagua nyaraka zinazotumika kwa kutumia uhakiki wa kriptografia bila intaneti.">Check supported documents using ReceiptShield's offline cryptographic verification.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">04</span>
+            <h3 data-en="File encryption" data-sw="Usimbaji wa mafaili">File encryption</h3>
+            <p data-en="Encrypt and decrypt supported files to help protect their contents." data-sw="Ficha na fungua mafaili yanayotumika ili kulinda yaliyomo.">Encrypt and decrypt supported files to help protect their contents.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">05</span>
+            <h3 data-en="QR verification" data-sw="Uhakiki wa QR">QR verification</h3>
+            <p data-en="Use QR-based document information as part of the verification process." data-sw="Tumia taarifa za QR kama sehemu ya mchakato wa kuhakiki nyaraka.">Use QR-based document information as part of the verification process.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">06</span>
+            <h3 data-en="File management" data-sw="Usimamizi wa mafaili">File management</h3>
+            <p data-en="Access and manage supported documents and files from your Android device." data-sw="Fikia na simamia nyaraka na mafaili yanayotumika kupitia simu yako ya Android.">Access and manage supported documents and files from your Android device.</p>
+          </article>
         </div>
-        <a href="https://multback.vercel.app/api/apps/receiptshield/download"
-           class="btn btn-primary download-button"
-           id="directDownload"
-           data-en="Download APK"
-           data-sw="Pakua APK">
-            Download APK
-        </a>
-    </div>
+      </div>
+    </section>
 
-    <div class="alternative-download">
-        <p data-en="Prefer downloading through FakiStore?"
-           data-sw="Ungependa kupakua kupitia FakiStore?">
-            Prefer downloading through FakiStore?
-        </p>
-        <a href="https://fakistore.co.tz/" target="_blank" rel="noopener noreferrer">
-            Visit FakiStore →
-        </a>
-    </div>
+    <section class="section screenshots-section" id="screenshots">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow" data-en="APPLICATION PREVIEW" data-sw="MUONEKANO WA PROGRAMU">APPLICATION PREVIEW</p>
+          <h2 data-en="See ReceiptShield in action." data-sw="Ona ReceiptShield inavyofanya kazi.">See ReceiptShield in action.</h2>
+          <p data-en="A look at the actual application interface." data-sw="Muonekano halisi wa programu.">A look at the actual application interface.</p>
+        </div>
 
-    <p class="download-disclaimer"
-       data-en="Only install applications from sources you trust. Check the release information before installing."
-       data-sw="Sakinisha programu kutoka kwenye vyanzo unavyoviamini pekee. Angalia taarifa za toleo kabla ya kusakinisha.">
-        Only install applications from sources you trust. Check the release information before installing.
-    </p>
-</section>
+        <div class="screenshot-grid">
+          <figure class="screenshot-card"><img src="images/image1.jpg" alt="ReceiptShield application screenshot 1" loading="lazy"><figcaption>ReceiptShield · 01</figcaption></figure>
+          <figure class="screenshot-card"><img src="images/image2.jpg" alt="ReceiptShield application screenshot 2" loading="lazy"><figcaption>ReceiptShield · 02</figcaption></figure>
+          <figure class="screenshot-card"><img src="images/image3.jpg" alt="ReceiptShield application screenshot 3" loading="lazy"><figcaption>ReceiptShield · 03</figcaption></figure>
+          <figure class="screenshot-card"><img src="images/image4.jpg" alt="ReceiptShield application screenshot 4" loading="lazy"><figcaption>ReceiptShield · 04</figcaption></figure>
+          <figure class="screenshot-card"><img src="images/image5.jpg" alt="ReceiptShield application screenshot 5" loading="lazy"><figcaption>ReceiptShield · 05</figcaption></figure>
+        </div>
+      </div>
+    </section>
 
-<section class="about-section" id="about">
-    <div class="section-heading">
-        <span class="eyebrow" data-en="ABOUT RECEIPTSHIELD" data-sw="KUHUSU RECEIPTSHIELD">
-            ABOUT RECEIPTSHIELD
-        </span>
-        <h2 data-en="Built to make document protection accessible."
-            data-sw="Imeundwa kufanya ulinzi wa nyaraka upatikane kwa urahisi.">
-            Built to make document protection accessible.
-        </h2>
-        <p data-en="ReceiptShield is an Android document security application developed to support document stamping, digital signing, encryption and cryptographic verification."
-           data-sw="ReceiptShield ni programu ya Android ya usalama wa nyaraka iliyoundwa kusaidia uwekaji mihuri, saini za kidijitali, usimbaji na uhakiki wa kriptografia.">
-            ReceiptShield is an Android document security application developed to support document stamping,
-            digital signing, encryption and cryptographic verification.
-        </p>
-    </div>
-</section>
-
-</main>
-
-<footer class="footer">
-    <div class="footer-top">
+    <section class="security-section" id="security">
+      <div class="container security-grid">
         <div>
-            <a href="#" class="brand footer-brand">
-                <span class="brand-icon">R</span>
-                <span>Receipt<span class="orange">Shield</span></span>
-            </a>
-            <p data-en="Protect. Verify. Trust." data-sw="Linda. Hakiki. Amini.">
-                Protect. Verify. Trust.
-            </p>
+          <p class="eyebrow">SECURITY APPROACH</p>
+          <h2 data-en="Your documents stay under your control." data-sw="Nyaraka zako zinabaki chini ya udhibiti wako.">Your documents stay under your control.</h2>
+        </div>
+        <div class="security-copy">
+          <p data-en="ReceiptShield uses cryptographic document protection and supports offline verification. Internet access is not required for its core offline verification process." data-sw="ReceiptShield hutumia ulinzi wa nyaraka kwa kriptografia na inaruhusu uhakiki bila intaneti. Intaneti haihitajiki kwa mchakato wake mkuu wa uhakiki wa nje ya mtandao.">ReceiptShield uses cryptographic document protection and supports offline verification. Internet access is not required for its core offline verification process.</p>
+          <p data-en="The application is designed for users who need practical tools to stamp, sign, encrypt and verify supported documents." data-sw="Programu imeundwa kwa watumiaji wanaohitaji zana za kuweka mihuri, kusaini, kuficha na kuhakiki nyaraka zinazotumika.">The application is designed for users who need practical tools to stamp, sign, encrypt and verify supported documents.</p>
+          <a class="text-link" href="https://fakistore.co.tz/receiptshield-privacy" target="_blank" rel="noopener">Privacy policy</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="download-section" id="download">
+      <div class="container download-layout">
+        <div class="download-copy">
+          <p class="eyebrow" data-en="GET THE APPLICATION" data-sw="PAKUA PROGRAMU">GET THE APPLICATION</p>
+          <h2 data-en="Get ReceiptShield for Android." data-sw="Pata ReceiptShield kwa Android.">Get ReceiptShield for Android.</h2>
+          <p data-en="Download the official Android application directly or get it through FakiStore." data-sw="Pakua programu rasmi ya Android moja kwa moja au kupitia FakiStore.">Download the official Android application directly or get it through FakiStore.</p>
         </div>
 
-        <div class="footer-links">
-            <a href="#features" data-en="Features" data-sw="Vipengele">Features</a>
-            <a href="#security" data-en="Security" data-sw="Usalama">Security</a>
-            <a href="#downloads" data-en="Downloads" data-sw="Pakua">Downloads</a>
-            <a href="https://fakistore.co.tz/" target="_blank" rel="noopener noreferrer">FakiStore</a>
+        <div class="download-card">
+          <div class="download-brand">
+            <img src="logo.png" alt="ReceiptShield logo">
+            <div>
+              <h3>ReceiptShield</h3>
+              <p>Android application</p>
+            </div>
+          </div>
+          <div class="release-details">
+            <span data-en="Latest release" data-sw="Toleo la hivi karibuni">Latest release</span>
+            <strong id="releaseVersion">Version 1.4</strong>
+            <small id="releaseMeta">Release information is being checked.</small>
+          </div>
+          <a class="button button-primary button-full" id="directDownload" href="https://multback.vercel.app/api/apps/receiptshield/download" data-en="Download APK" data-sw="Pakua APK">Download APK</a>
+          <a class="button button-outline button-full" href="https://fakistore.co.tz/" target="_blank" rel="noopener" data-en="Download through FakiStore" data-sw="Pakua kupitia FakiStore">Download through FakiStore</a>
+          <p class="download-note" data-en="Only install applications from sources you trust. Android may ask you to approve installation from your browser." data-sw="Sakinisha programu kutoka kwenye vyanzo unavyoviamini pekee. Android inaweza kukuomba uruhusu usakinishaji kutoka kwenye kivinjari chako.">Only install applications from sources you trust. Android may ask you to approve installation from your browser.</p>
         </div>
-    </div>
+      </div>
+    </section>
 
-    <div class="footer-bottom">
-        <span>© <span id="year"></span> ReceiptShield. All rights reserved.</span>
-        <span>Published by <strong>FakiStore</strong></span>
-    </div>
-</footer>
+    <section class="about-section" id="about">
+      <div class="container about-inner">
+        <div>
+          <p class="eyebrow" data-en="ABOUT RECEIPTSHIELD" data-sw="KUHUSU RECEIPTSHIELD">ABOUT RECEIPTSHIELD</p>
+          <h2 data-en="Document protection made practical." data-sw="Ulinzi wa nyaraka kwa vitendo.">Document protection made practical.</h2>
+        </div>
+        <p data-en="ReceiptShield is an Android document security application developed to support document stamping, digital signing, encryption and cryptographic verification." data-sw="ReceiptShield ni programu ya usalama wa nyaraka kwa Android iliyotengenezwa kusaidia uwekaji wa mihuri, saini za kidijitali, usimbaji na uhakiki wa kriptografia.">ReceiptShield is an Android document security application developed to support document stamping, digital signing, encryption and cryptographic verification.</p>
+      </div>
+    </section>
+  </main>
 
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <a class="brand footer-brand" href="#home">
+        <img src="logo.png" alt="ReceiptShield logo">
+        <span>ReceiptShield</span>
+      </a>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#security">Security</a>
+        <a href="#download">Download</a>
+        <a href="https://fakistore.co.tz/" target="_blank" rel="noopener">FakiStore</a>
+        <a href="https://fakistore.co.tz/receiptshield-privacy" target="_blank" rel="noopener">Privacy</a>
+        <a href="mailto:alifakiali24100@gmail.com">Support</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="currentYear">2026</span> ReceiptShield. All rights reserved.</span>
+      <span>Published by <a href="https://fakistore.co.tz/" target="_blank" rel="noopener">FakiStore</a></span>
+    </div>
+  </footer>
 </body>
 </html>
