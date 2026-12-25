@@ -2,6 +2,14 @@
   'use strict';
 
   /* =========================================================
+     0. CONFIG
+     ========================================================= */
+  const RECEIPTSHIELD_API =
+    'https://multback.vercel.app/api/apps/receiptshield/latest';
+  const FALLBACK_DOWNLOAD =
+    'https://multback.vercel.app/api/apps/receiptshield/download';
+
+  /* =========================================================
      1. CURRENT YEAR
      ========================================================= */
   const yearEl = document.getElementById('currentYear');
@@ -26,12 +34,10 @@
       mainNav.classList.toggle('is-open', !isOpen);
     });
 
-    // Close on nav link click
     mainNav.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', closeMenu);
     });
 
-    // Close on outside click
     document.addEventListener('click', (e) => {
       if (!mainNav.classList.contains('is-open')) return;
       if (!mainNav.contains(e.target) && !menuToggle.contains(e.target)) {
@@ -53,7 +59,168 @@
   }
 
   /* =========================================================
-     4. LANGUAGE TOGGLE (EN ↔ SW)
+     4. RELEASE INFO (fetched from API)
+     - Shows version + file size + release date as pills
+     - No persistent "checking" text; silently hides on failure
+     - Updates the download button href to the official URL
+     ========================================================= */
+  const releaseMeta = document.getElementById('releaseMeta');
+  const downloadButton = document.getElementById('downloadButton');
+
+  const formatFileSize = (bytes) => {
+    const size = Number(bytes);
+    if (!Number.isFinite(size) || size <= 0) return '';
+    return size >= 1024 * 1024
+      ? `${(size / (1024 * 1024)).toFixed(1)} MB`
+      : `${Math.round(size / 1024)} KB`;
+  };
+
+  const formatReleaseDate = (date) => {
+    if (!date) return '';
+    const parsed = new Date(date);
+    if (Number.isNaN(parsed.getTime())) return '';
+    return parsed.toLocaleDateString(undefined, {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    });
+  };
+
+  const renderReleaseMeta = (release) => {
+    if (!releaseMeta || !release || !release.version_name) return;
+
+    const pills = [];
+
+    const versionPill = document.createElement('span');
+    versionPill.className = 'release-pill';
+    versionPill.textContent = `v${String(release.version_name).slice(0, 20)}`;
+    pills.push(versionPill);
+
+    const sizeLabel = formatFileSize(release.file_size_bytes);
+    if (sizeLabel) {
+      const sizePill = document.createElement('span');
+      sizePill.className = 'release-pill';
+      sizePill.textContent = sizeLabel;
+      pills.push(sizePill);
+    }
+
+    const dateLabel = formatReleaseDate(release.created_at);
+    if (dateLabel) {
+      const datePill = document.createElement('span');
+      datePill.className = 'release-pill';
+      datePill.textContent = dateLabel;
+      pills.push(datePill);
+    }
+
+    releaseMeta.innerHTML = '';
+    pills.forEach((pill) => releaseMeta.appendChild(pill));
+    releaseMeta.hidden = false;
+
+    if (downloadButton && release.download_url) {
+      downloadButton.href = release.download_url;
+    }
+  };
+
+  const fetchReleaseInfo = async () => {
+    if (!releaseMeta || !downloadButton) return;
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 6000);
+
+    try {
+      const response = await fetch(RECEIPTSHIELD_API, {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        signal: controller.signal,
+      });
+
+      if (response.status === 404) {
+        // No release yet — keep the button pointing at the fallback,
+        // and leave the meta block hidden. No user-facing error.
+        if (downloadButton) downloadButton.href = FALLBACK_DOWNLOAD;
+        return;
+      }
+
+      if (!response.ok) throw new Error('Bad response');
+
+      const data = await response.json();
+      const release = data && data.success ? data.release : null;
+
+      if (release && release.version_name) {
+        renderReleaseMeta(release);
+      } else {
+        // Graceful fallback
+        if (downloadButton) downloadButton.href = FALLBACK_DOWNLOAD;
+      }
+    } catch (err) {
+      // Silently hide — never show "checking…" persistently.
+      if (downloadButton) downloadButton.href = FALLBACK_DOWNLOAD;
+    } finally {
+      clearTimeout(timeoutId);
+    }
+  };
+
+  fetchReleaseInfo();
+
+  /* =========================================================
+     5. SCREENSHOT LIGHTBOX
+     ========================================================= */
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImage = document.getElementById('lightboxImage');
+  const lightboxClose = document.getElementById('lightboxClose');
+  const screenshotList = document.getElementById('screenshotList');
+
+  const openLightbox = (img) => {
+    if (!lightbox || !lightboxImage || !img) return;
+    lightboxImage.src = img.src;
+    lightboxImage.alt = img.alt || '';
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeLightbox = () => {
+    if (!lightbox || !lightboxImage) return;
+    lightbox.hidden = true;
+    lightboxImage.src = '';
+    lightboxImage.alt = '';
+    document.body.style.overflow = '';
+  };
+
+  if (screenshotList) {
+    screenshotList.querySelectorAll('figure').forEach((fig) => {
+      const img = fig.querySelector('img');
+      if (!img) return;
+
+      fig.addEventListener('click', () => openLightbox(img));
+
+      // Keyboard support (Enter / Space)
+      fig.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(img);
+        }
+      });
+    });
+  }
+
+  if (lightboxClose) {
+    lightboxClose.addEventListener('click', closeLightbox);
+  }
+
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox && !lightbox.hidden) {
+      closeLightbox();
+    }
+  });
+
+  /* =========================================================
+     6. LANGUAGE TOGGLE (EN ↔ SW)
      ========================================================= */
   const translations = {
     en: {
@@ -96,7 +263,7 @@
       'screenshots.eyebrow': 'APPLICATION PREVIEW',
       'screenshots.title': 'See the application.',
       'screenshots.subtitle':
-        'These are screenshots from the ReceiptShield Android application.',
+        'These are screenshots from the ReceiptShield Android application. Tap any image to enlarge.',
 
       'security.eyebrow': 'SECURITY',
       'security.title': 'Document verification that works offline.',
@@ -118,8 +285,8 @@
       'download.opt2.small': 'Published and distributed by FakiStore',
 
       'footer.tagline': 'Document protection for Android.',
-      'footer.support': 'Support',
-      'footer.privacy': 'Privacy',
+      'footer.supportLabel': 'Need help?',
+      'footer.privacy': 'Privacy Policy',
       'footer.copyrightSuffix': 'Published by FakiStore.'
     },
 
@@ -163,7 +330,7 @@
       'screenshots.eyebrow': 'MUONEKANO WA PROGRAMU',
       'screenshots.title': 'Tazama programu.',
       'screenshots.subtitle':
-        'Hizi ni picha za skrini kutoka programu ya ReceiptShield ya Android.',
+        'Hizi ni picha za skrini kutoka programu ya ReceiptShield ya Android. Gusa picha yoyote kuikuza.',
 
       'security.eyebrow': 'USALAMA',
       'security.title': 'Uthibitishaji wa nyaraka unaofanya kazi bila mtandao.',
@@ -185,8 +352,8 @@
       'download.opt2.small': 'Imechapishwa na kusambazwa na FakiStore',
 
       'footer.tagline': 'Ulinzi wa nyaraka kwa Android.',
-      'footer.support': 'Msaada',
-      'footer.privacy': 'Faragha',
+      'footer.supportLabel': 'Unahitaji msaada?',
+      'footer.privacy': 'Sera ya Faragha',
       'footer.copyrightSuffix': 'Imechapishwa na FakiStore.'
     }
   };
@@ -214,18 +381,12 @@
 
     try {
       localStorage.setItem('receiptshield.lang', lang);
-    } catch (_) {
-      /* ignore storage errors */
-    }
+    } catch (_) { /* ignore */ }
   };
 
   if (languageToggle) {
     let stored = null;
-    try {
-      stored = localStorage.getItem('receiptshield.lang');
-    } catch (_) {
-      /* ignore */
-    }
+    try { stored = localStorage.getItem('receiptshield.lang'); } catch (_) {}
 
     currentLang = stored === 'sw' ? 'sw' : 'en';
     applyLanguage(currentLang);
@@ -237,7 +398,7 @@
   }
 
   /* =========================================================
-     5. SMOOTH ANCHOR SCROLL (with offset for sticky header)
+     7. SMOOTH ANCHOR SCROLL
      ========================================================= */
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
@@ -254,13 +415,12 @@
         target.getBoundingClientRect().top + window.scrollY - headerHeight - 8;
 
       window.scrollTo({ top: y, behavior: 'smooth' });
-
       closeMenu();
     });
   });
 
   /* =========================================================
-     6. REVEAL-ON-SCROLL (progressive enhancement)
+     8. REVEAL-ON-SCROLL
      ========================================================= */
   if ('IntersectionObserver' in window) {
     const revealables = document.querySelectorAll(
