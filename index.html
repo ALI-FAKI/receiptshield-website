@@ -122,15 +122,25 @@
         <div class="section-heading">
           <p class="eyebrow" data-i18n="screenshots.eyebrow">APPLICATION PREVIEW</p>
           <h2 data-i18n="screenshots.title">See the application.</h2>
-          <p data-i18n="screenshots.subtitle">These are screenshots from the ReceiptShield Android application.</p>
+          <p data-i18n="screenshots.subtitle">These are screenshots from the ReceiptShield Android application. Tap any image to enlarge.</p>
         </div>
 
-        <div class="screenshot-list">
-          <figure><img src="images/image1.jpg" alt="ReceiptShield screenshot 1" loading="lazy"></figure>
-          <figure><img src="images/image2.jpg" alt="ReceiptShield screenshot 2" loading="lazy"></figure>
-          <figure><img src="images/image3.jpg" alt="ReceiptShield screenshot 3" loading="lazy"></figure>
-          <figure><img src="images/image4.jpg" alt="ReceiptShield screenshot 4" loading="lazy"></figure>
-          <figure><img src="images/image5.jpg" alt="ReceiptShield screenshot 5" loading="lazy"></figure>
+        <div class="screenshot-list" id="screenshotList">
+          <figure tabindex="0" role="button" aria-label="Enlarge screenshot 1">
+            <img src="images/image1.jpg" alt="ReceiptShield screenshot 1" loading="lazy">
+          </figure>
+          <figure tabindex="0" role="button" aria-label="Enlarge screenshot 2">
+            <img src="images/image2.jpg" alt="ReceiptShield screenshot 2" loading="lazy">
+          </figure>
+          <figure tabindex="0" role="button" aria-label="Enlarge screenshot 3">
+            <img src="images/image3.jpg" alt="ReceiptShield screenshot 3" loading="lazy">
+          </figure>
+          <figure tabindex="0" role="button" aria-label="Enlarge screenshot 4">
+            <img src="images/image4.jpg" alt="ReceiptShield screenshot 4" loading="lazy">
+          </figure>
+          <figure tabindex="0" role="button" aria-label="Enlarge screenshot 5">
+            <img src="images/image5.jpg" alt="ReceiptShield screenshot 5" loading="lazy">
+          </figure>
         </div>
       </div>
     </section>
@@ -161,11 +171,12 @@
           <div class="download-option">
             <h3 data-i18n="download.opt1.title">Direct download</h3>
             <p data-i18n="download.opt1.desc">Download the official ReceiptShield APK directly.</p>
-            <a class="button primary full"
+            <a class="button primary full" id="downloadButton"
                href="https://multback.vercel.app/api/apps/receiptshield/download"
                data-i18n="download.opt1.button">
               Download APK
             </a>
+            <div class="release-meta" id="releaseMeta" hidden aria-live="polite"></div>
             <small data-i18n="download.opt1.small">Android APK · Official release</small>
           </div>
 
@@ -192,16 +203,30 @@
         <span>ReceiptShield</span>
       </a>
       <p data-i18n="footer.tagline">Document protection for Android.</p>
+
+      <div class="footer-support">
+        <p class="footer-support-label" data-i18n="footer.supportLabel">Need help?</p>
+        <a class="footer-support-email" href="mailto:alifakiali24100@gmail.com">
+          alifakiali24100@gmail.com
+        </a>
+      </div>
+
       <div class="footer-links">
-        <a href="mailto:alifakiali24100@gmail.com" data-i18n="footer.support">Support</a>
         <a href="https://fakistore.co.tz/receiptshield-privacy"
-           target="_blank" rel="noopener" data-i18n="footer.privacy">Privacy</a>
+           target="_blank" rel="noopener" data-i18n="footer.privacy">Privacy Policy</a>
         <a href="https://fakistore.co.tz/" target="_blank" rel="noopener">FakiStore</a>
       </div>
+
       <div class="copyright">
         © <span id="currentYear">2026</span> ReceiptShield. <span data-i18n="footer.copyrightSuffix">Published by FakiStore.</span>
       </div>
     </div>
   </footer>
+
+  <!-- Screenshot lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden>
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close preview">Close</button>
+    <img class="lightbox-image" id="lightboxImage" alt="">
+  </div>
 </body>
 </html>
