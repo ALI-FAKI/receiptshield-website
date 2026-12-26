@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ali-faki.github.io/receiptshield-website/sitemap.xml
